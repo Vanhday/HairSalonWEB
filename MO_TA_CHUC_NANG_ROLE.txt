@@ -1,0 +1,248 @@
+================================================================================
+          MÔ TẢ CHỨC NĂNG CÁC ROLE TRONG HỆ THỐNG ĐẶT LỊCH CẮT TÓC
+================================================================================
+
+Hệ thống có 5 role: Admin, Manager, Receptionist (Lễ tân), Barber (Thợ cắt tóc),
+Customer (Khách hàng).
+
+Khi đăng ký mới, tất cả user mặc định được gán role "customer".
+Chỉ Admin mới có quyền thay đổi role của user khác qua trang Quản lý nhân viên.
+
+================================================================================
+1. CUSTOMER (KHÁCH HÀNG)
+================================================================================
+
+1.1. Trang công khai (không cần đăng nhập)
+   - Xem trang chủ, banner, dịch vụ nổi bật
+   - Xem danh sách dịch vụ cắt tóc + chi tiết từng bước
+   - Xem danh sách chi nhánh, tìm kiếm chi nhánh
+   - Xem sản phẩm, tìm kiếm, lọc theo danh mục/thương hiệu/giá
+   - Xem chi tiết sản phẩm (ảnh, mô tả, đánh giá)
+   - Xem trang đánh giá (Nụ cười DV) và các review từ khách hàng khác
+   - Đặt lịch cắt tóc (chọn chi nhánh, nhân viên, dịch vụ, ngày giờ)
+
+1.2. Sau khi đăng nhập
+   - Quản lý thông tin cá nhân (sửa tên, email, địa chỉ, CCCD)
+   - Xem lịch sử đặt lịch cắt tóc + chi tiết từng lịch hẹn
+   - Đánh giá dịch vụ sau khi hoàn thành (chấm sao, viết review, upload ảnh)
+   - Giỏ hàng: thêm/sửa/xóa sản phẩm
+   - Đặt đơn hàng sản phẩm (nhập địa chỉ giao hàng, SĐT, chọn COD hoặc MoMo)
+   - Xem đơn hàng của tôi: danh sách, lọc theo trạng thái, xem chi tiết
+   - Hủy đơn hàng (chỉ khi đơn đang ở trạng thái "Chờ xử lý" hoặc "Đã xác nhận")
+   - Gửi đánh giá cho chi nhánh và dịch vụ
+
+1.3. KHÔNG CÓ quyền
+   - Không truy cập được trang quản trị (/admin)
+   - Không xem được doanh thu, báo cáo
+   - Không quản lý nhân viên, dịch vụ, sản phẩm, chi nhánh
+
+================================================================================
+2. BARBER (THỢ CẮT TÓC)
+================================================================================
+
+2.1. Tất cả chức năng của Customer (mục 1.1 + 1.2)
+
+2.2. Truy cập trang quản trị (/admin)
+   - Dashboard:
+     + Xem tổng lịch hẹn hôm nay
+     + Xem số khách hàng mới
+     + Xem thời gian phục vụ trung bình
+     + Xem biểu đồ lịch hẹn theo ngày
+     + Xem lịch hẹn gần đây + hoạt động gần đây
+     + KHÔNG xem được doanh thu hôm nay
+     + KHÔNG xem được biểu đồ doanh thu theo dịch vụ
+   - Quản lý lịch hẹn:
+     + Xem danh sách tất cả lịch hẹn (tìm kiếm, lọc trạng thái, lọc nhân viên)
+     + Xem chi tiết lịch hẹn
+     + Tạo lịch hẹn mới
+     + Sửa lịch hẹn
+     + Thay đổi trạng thái lịch hẹn
+     + Xuất PDF
+
+2.3. KHÔNG CÓ quyền
+   - Không xem được trang Báo cáo doanh thu (bị redirect về Dashboard)
+   - Không xem được doanh thu trên Dashboard
+   - Không quản lý dịch vụ, sản phẩm, chi nhánh, nhân viên
+   - Không quản lý khách hàng
+   - Không quản lý đơn hàng sản phẩm
+
+================================================================================
+3. RECEPTIONIST (LỄ TÂN)
+================================================================================
+
+3.1. Tất cả chức năng của Customer (mục 1.1 + 1.2)
+
+3.2. Truy cập trang quản trị (/admin)
+   - Dashboard: (giống Barber)
+     + Xem tổng lịch hẹn, khách mới, thời gian trung bình, biểu đồ lịch hẹn
+     + KHÔNG xem được doanh thu
+   - Quản lý lịch hẹn: (giống Barber)
+     + Xem, tạo, sửa, đổi trạng thái, xuất PDF
+   - Quản lý khách hàng:
+     + Xem danh sách khách hàng (tìm kiếm, lọc trạng thái)
+     + Xem chi tiết khách hàng
+     + Tạo khách hàng mới
+     + Sửa thông tin khách hàng
+     + Xóa khách hàng
+     + Kích hoạt / Vô hiệu hóa tài khoản khách hàng
+
+3.3. KHÔNG CÓ quyền
+   - Không xem được trang Báo cáo doanh thu (bị redirect về Dashboard)
+   - Không xem được doanh thu trên Dashboard
+   - Không quản lý dịch vụ, sản phẩm, chi nhánh, nhân viên
+   - Không quản lý đơn hàng sản phẩm
+
+================================================================================
+4. MANAGER (QUẢN LÝ)
+================================================================================
+
+   Role "manager" đã được định nghĩa trong hệ thống nhưng hiện tại chưa có
+   giao diện quản trị riêng. Trong backend, manager có quyền tương đương admin
+   đối với quản lý sản phẩm (middleware canManageProducts cho phép admin + manager).
+
+   Trên thực tế, các chức năng giống Customer cho đến khi được mở rộng thêm.
+
+================================================================================
+5. ADMIN (QUẢN TRỊ VIÊN) - TOÀN QUYỀN
+================================================================================
+
+5.1. Tất cả chức năng của Customer (mục 1.1 + 1.2)
+
+5.2. Dashboard ĐẦY ĐỦ
+   - Tổng lịch hẹn hôm nay + tăng trưởng so với hôm qua
+   - DOANH THU hôm nay + tăng trưởng (CHỈ ADMIN THẤY)
+   - Khách hàng mới + tăng trưởng so với tuần trước
+   - Thời gian phục vụ trung bình
+   - BIỂU ĐỒ DOANH THU theo dịch vụ (CHỈ ADMIN THẤY)
+   - Biểu đồ lịch hẹn theo ngày
+   - Bảng lịch hẹn gần đây
+   - Timeline hoạt động gần đây
+
+5.3. Quản lý lịch hẹn
+   - Xem danh sách tất cả lịch hẹn
+   - Tìm kiếm, lọc theo trạng thái / nhân viên / khoảng thời gian
+   - Tạo lịch hẹn mới cho khách
+   - Sửa thông tin lịch hẹn
+   - Thay đổi trạng thái: Chờ xác nhận → Đã xác nhận → Đang thực hiện → Hoàn thành
+   - Xóa lịch hẹn
+   - Xuất PDF (đơn lẻ hoặc hàng loạt)
+
+5.4. Quản lý dịch vụ
+   - Xem danh sách dịch vụ
+   - Tạo dịch vụ mới (tên, giá, thời gian, mô tả, ảnh banner, danh mục)
+   - Sửa thông tin dịch vụ
+   - Quản lý các bước thực hiện dịch vụ (thêm, sửa, xóa, kéo thả sắp xếp)
+   - Xóa dịch vụ
+
+5.5. Quản lý khách hàng
+   - Xem danh sách khách hàng (tìm kiếm, lọc trạng thái)
+   - Xem chi tiết, tạo mới, sửa, xóa khách hàng
+   - Kích hoạt / Vô hiệu hóa tài khoản
+
+5.6. Quản lý nhân viên
+   - Xem danh sách nhân viên (Admin, Lễ tân, Thợ cắt tóc)
+   - Xem nhân viên làm việc ở chi nhánh nào (hiển thị trên bảng + chi tiết)
+   - Tạo nhân viên mới (gán role, trạng thái)
+   - Sửa thông tin nhân viên
+   - Xóa nhân viên
+   - Kích hoạt / Vô hiệu hóa tài khoản
+   - Đổi trạng thái làm việc (Sẵn sàng / Bận)
+
+5.7. Quản lý đơn hàng sản phẩm
+   - Xem danh sách tất cả đơn hàng (tìm kiếm, lọc trạng thái)
+   - Xem chi tiết đơn: thông tin khách, địa chỉ giao hàng, sản phẩm, tổng tiền
+   - Cập nhật trạng thái vận chuyển:
+     + Chờ xử lý → Đã xác nhận
+     + Đã xác nhận → Đang giao hàng
+     + Đang giao hàng → Đã giao hàng
+     + Chờ xử lý / Đã xác nhận → Đã hủy
+   - Khi chuyển "Đã giao": tự động đánh dấu "Đã thanh toán"
+   - Khi hủy đơn: hoàn trả số lượng kho + gửi thông báo cho khách
+   - Mỗi lần đổi trạng thái: tạo notification cho khách hàng
+
+5.8. Quản lý sản phẩm
+   - Xem danh sách sản phẩm (tìm kiếm, lọc danh mục, thương hiệu)
+   - Tạo sản phẩm mới (tên, giá, mô tả, ảnh, biến thể, SKU)
+   - Sửa sản phẩm
+   - Xóa sản phẩm
+   - Quản lý tồn kho (nhập/xuất kho, xem lịch sử giao dịch kho)
+
+5.9. Quản lý chi nhánh
+   - Xem danh sách chi nhánh + nhân viên của từng chi nhánh
+   - Tạo chi nhánh mới (tên, địa chỉ, SĐT, email, mô tả, ảnh)
+   - Sửa thông tin chi nhánh
+   - Xóa chi nhánh
+   - Bật / Tắt trạng thái hoạt động
+
+5.10. Báo cáo doanh thu (CHỈ ADMIN)
+   - Báo cáo doanh thu theo tháng
+   - Báo cáo doanh thu theo dịch vụ
+   - Chọn khoảng thời gian: 7 ngày, 30 ngày, quý
+
+================================================================================
+6. LUỒNG TRẠNG THÁI ĐƠN HÀNG SẢN PHẨM
+================================================================================
+
+   Chờ xử lý (pending)
+       │
+       ├──→ Đã xác nhận (confirmed) ──→ Đang giao hàng (shipping) ──→ Đã giao (delivered)
+       │          │
+       │          └──→ Đã hủy (cancelled)
+       │
+       └──→ Đã hủy (cancelled)
+
+   - Khách hàng có thể hủy khi đơn ở trạng thái "Chờ xử lý" hoặc "Đã xác nhận"
+   - Admin có thể chuyển trạng thái theo đúng flow trên
+   - Khi hủy: hoàn trả số lượng tồn kho, gửi thông báo
+   - Khi giao thành công: tự động đánh dấu đã thanh toán
+
+================================================================================
+7. LUỒNG TRẠNG THÁI LỊCH HẸN CẮT TÓC
+================================================================================
+
+   Chờ xác nhận (pending)
+       │
+       ├──→ Đã xác nhận (confirmed) ──→ Đang thực hiện (in_progress) ──→ Hoàn thành (completed) ──→ Thành công (success)
+       │
+       └──→ Đã hủy (cancelled)
+
+   - Khách hàng sau khi hoàn thành dịch vụ có thể đánh giá (chuyển sang trang đánh giá)
+
+================================================================================
+8. XỬ LÝ TỒN KHO KHI ĐẶT HÀNG
+================================================================================
+
+   - Khi đặt đơn: hệ thống kiểm tra số lượng tồn kho cho từng sản phẩm
+   - Nếu không đủ hàng: trả lỗi chi tiết (tên SP, còn bao nhiêu, yêu cầu bao nhiêu)
+   - Sử dụng database transaction để tránh race condition (2 người đặt cùng lúc)
+   - Khi đặt thành công: trừ số lượng kho, đánh dấu hết hàng nếu quantity = 0
+   - Nếu mua sản phẩm cuối cùng: gửi notification cho người mua
+   - Khi hủy đơn: hoàn trả lại số lượng kho
+
+================================================================================
+9. BẢNG TỔNG HỢP QUYỀN TRUY CẬP
+================================================================================
+
+   Chức năng                    | Customer | Barber | Lễ tân | Admin
+   ─────────────────────────────┼──────────┼────────┼────────┼──────
+   Xem trang công khai          |    ✓     |   ✓    |   ✓    |  ✓
+   Đặt lịch cắt tóc            |    ✓     |   ✓    |   ✓    |  ✓
+   Mua sản phẩm                 |    ✓     |   ✓    |   ✓    |  ✓
+   Quản lý profile              |    ✓     |   ✓    |   ✓    |  ✓
+   Xem lịch sử đặt lịch        |    ✓     |   ✓    |   ✓    |  ✓
+   Xem đơn hàng của tôi         |    ✓     |   ✓    |   ✓    |  ✓
+   Đánh giá dịch vụ             |    ✓     |   ✓    |   ✓    |  ✓
+   ─────────────────────────────┼──────────┼────────┼────────┼──────
+   Trang quản trị (Dashboard)   |    ✗     |   ✓    |   ✓    |  ✓
+   QL Lịch hẹn                  |    ✗     |   ✓    |   ✓    |  ✓
+   QL Khách hàng                |    ✗     |   ✗    |   ✓    |  ✓
+   ─────────────────────────────┼──────────┼────────┼────────┼──────
+   Xem doanh thu                |    ✗     |   ✗    |   ✗    |  ✓
+   Báo cáo doanh thu            |    ✗     |   ✗    |   ✗    |  ✓
+   QL Dịch vụ                   |    ✗     |   ✗    |   ✗    |  ✓
+   QL Nhân viên                 |    ✗     |   ✗    |   ✗    |  ✓
+   QL Đơn hàng (admin)          |    ✗     |   ✗    |   ✗    |  ✓
+   QL Sản phẩm                  |    ✗     |   ✗    |   ✗    |  ✓
+   QL Chi nhánh                 |    ✗     |   ✗    |   ✗    |  ✓
+
+================================================================================
